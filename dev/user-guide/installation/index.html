@@ -776,6 +776,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../parameters-and-observations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters and observations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensitivity analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parameter-estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../to-classic-swap/" class="md-nav__link">
         
   
@@ -1405,6 +1489,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/model-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/visualization/" class="md-nav__link">
         
   
@@ -1898,9 +2010,19 @@
 <td><code>pip install "pyswap[gis]"</code></td>
 <td><code>Location.to_crs</code>, <code>Location.point</code> and coordinate systems other than EPSG:4326 (pyproj, shapely). Plain latitude, longitude and altitude need no extra.</td>
 </tr>
+<tr>
+<td><code>sa</code></td>
+<td><code>pip install "pyswap[sa]"</code></td>
+<td><a href="../sensitivity-analysis/">Sensitivity analysis</a>: <code>run_morris</code>, <code>run_sobol</code> (SALib)</td>
+</tr>
+<tr>
+<td><code>pe</code></td>
+<td><code>pip install "pyswap[pe]"</code></td>
+<td><a href="../parameter-estimation/">Parameter estimation</a>: <code>fit</code> (scipy)</td>
+</tr>
 </tbody>
 </table>
-<p>Calling a feature without its extra raises an <code>ImportError</code> that names the extra to install. The pixi environments of the repository (<code>test</code>, <code>dev</code>, <code>docs</code>, <code>full</code>) include all extras.</p>
+<p>Calling a feature without its extra raises an <code>ImportError</code> that names the extra to install. The pixi environments of the repository (<code>test</code>, <code>dev</code>, <code>docs</code>, <code>test-legacy</code>, <code>full</code>) include all extras.</p>
 <h3 id="run_a_test_case_1">Run a test case<a class="headerlink" href="#run_a_test_case_1" title="Permanent link">&para;</a></h3>
 <p>After installation, you can test if everthing is OK by running a testcase:</p>
 <div class="language-py highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">pyswap</span><span class="o">-</span><span class="n">py3</span><span class="mf">.11</span><span class="n">vscode</span> <span class="err">➜</span> <span class="o">/</span><span class="n">workspaces</span><span class="o">/</span><span class="n">pySWAP</span> <span class="p">(</span><span class="n">dev</span><span class="p">)</span> <span class="err">$</span> <span class="n">python</span>
