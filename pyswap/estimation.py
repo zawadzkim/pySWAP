@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 import pandas as pd
@@ -107,7 +107,7 @@ def fit(
     x0: list[float] | None = None,
     diff_step: float = 1e-2,
     _runner: Callable[[Model], Result] | None = None,
-    **kwargs,
+    **kwargs: Any,
 ) -> FitResult:
     """Estimate parameters against observations.
 

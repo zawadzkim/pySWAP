@@ -35,9 +35,9 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 import pandas as pd
@@ -153,7 +153,7 @@ class ParameterSet:
     def __len__(self) -> int:
         return len(self.params)
 
-    def apply(self, model: Model, values) -> Model:
+    def apply(self, model: Model, values: Sequence[float] | dict[str, float]) -> Model:
         """Return a new model with the parameter values (physical units) set.
 
         Parameters:
@@ -229,9 +229,9 @@ class Observations:
 def evaluate(
     model: Model,
     parameters: ParameterSet,
-    samples,
+    samples: Any,
     silence_warnings: bool = True,
-    **kwargs,
+    **kwargs: Any,
 ) -> list[Result]:
     """Run the model for a batch of parameter samples (physical units).
 
