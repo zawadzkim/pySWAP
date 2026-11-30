@@ -95,6 +95,8 @@ class ModelBuilder:
             inputs["met"] = self.model.meteorology.met
         if self.model.fixedirrigation.swirgfil == 1:
             inputs["irg"] = self.model.fixedirrigation.irg
+        if getattr(self.model.fixedirrigation, "swssdi", None) == 1:
+            inputs["ssdi"] = self.model.fixedirrigation.ssdi
         if self.model.bottomboundary.swbbcfile == 1:
             inputs["bbc"] = self.model.bottomboundary.bbc
 
@@ -647,8 +649,8 @@ class Model(PySWAPBaseModel, FileMixin, SerializableMixin):
         """Write the model to a directory: the .swp file and all component files.
 
         Writes `swap.swp` and every input file the attached components need
-        (.dra, .crp, .met, .irg, .bbc and, when a crop uses CO2 correction, the
-        CO2 concentration file), i.e. exactly the files `run()` gives to SWAP.
+        (.dra, .crp, .met, .irg, .ssdi, .bbc and, when a crop uses CO2
+        correction, the CO2 concentration file), i.e. exactly the files `run()` gives to SWAP.
         The directory is created if it does not exist; files with the same
         names are overwritten.
 
@@ -688,6 +690,8 @@ class Model(PySWAPBaseModel, FileMixin, SerializableMixin):
             self.meteorology.write_met(path)
         if self.fixedirrigation.swirgfil == 1:
             self.fixedirrigation.write_irg(path)
+        if getattr(self.fixedirrigation, "swssdi", None) == 1:
+            self.fixedirrigation.write_ssdi(path)
         if self.bottomboundary.swbbcfile == 1:
             self.bottomboundary.write_bbc(path)
 
