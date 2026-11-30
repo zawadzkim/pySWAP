@@ -59,15 +59,15 @@ def _responses(
     sample: np.ndarray,
     response: Callable[[Result], float | dict[str, float]],
     silence_warnings: bool,
-    _evaluator: Callable | None,
+    evaluator: Callable | None,
 ) -> dict[str, np.ndarray]:
     """Physical-space evaluation of a sampling-space matrix -> named Y arrays."""
     physical = np.column_stack([
         [p.to_physical(v) for v in sample[:, j]]
         for j, p in enumerate(parameters.params)
     ])
-    evaluator = _evaluator if _evaluator is not None else evaluate
-    results = evaluator(model, parameters, physical, silence_warnings=silence_warnings)
+    run = evaluator if evaluator is not None else evaluate
+    results = run(model, parameters, physical, silence_warnings=silence_warnings)
 
     failed = [i for i, r in enumerate(results) if r is None]
     if failed:
@@ -97,7 +97,6 @@ def run_morris(
     silence_warnings: bool = True,
     optimal_trajectories: int | None = None,
     evaluator: Callable | None = None,
-    _evaluator: Callable | None = None,
 ) -> pd.DataFrame:
     """Morris elementary-effects screening.
 
@@ -144,7 +143,7 @@ def run_morris(
         sample,
         response,
         silence_warnings,
-        evaluator if evaluator is not None else _evaluator,
+        evaluator,
     )
 
     frames = []
@@ -171,7 +170,6 @@ def run_sobol(
     seed: int | None = None,
     silence_warnings: bool = True,
     evaluator: Callable | None = None,
-    _evaluator: Callable | None = None,
 ) -> pd.DataFrame:
     """Sobol variance decomposition with Saltelli sampling.
 
@@ -186,6 +184,8 @@ def run_sobol(
         n: Saltelli base sample size (power of two).
         seed: Random seed for the sampler.
         silence_warnings: Passed through to the runner.
+        evaluator: Optional replacement for `pyswap.parameters.evaluate` with
+            the same signature (see `run_morris`).
 
     Returns:
         Tidy DataFrame with columns ``output, name, S1, S1_conf, ST,
@@ -203,7 +203,7 @@ def run_sobol(
         sample,
         response,
         silence_warnings,
-        evaluator if evaluator is not None else _evaluator,
+        evaluator,
     )
 
     frames = []
