@@ -40,7 +40,7 @@ def test_morris_ranks_parameters(parameters):
         linear_response,
         trajectories=8,
         seed=1,
-        _evaluator=fake_evaluator,
+        evaluator=fake_evaluator,
     )
 
     assert set(df.columns) == {
@@ -58,7 +58,7 @@ def test_morris_ranks_parameters(parameters):
 
 def test_sobol_ranks_parameters(parameters):
     df = run_sobol(
-        None, parameters, linear_response, n=64, seed=1, _evaluator=fake_evaluator
+        None, parameters, linear_response, n=64, seed=1, evaluator=fake_evaluator
     )
 
     st = df.set_index("name")["ST"]
@@ -71,7 +71,7 @@ def test_multi_output_is_tidy(parameters):
         return {"a": float(result[0]), "b": float(result[1])}
 
     df = run_morris(
-        None, parameters, response, trajectories=4, seed=1, _evaluator=fake_evaluator
+        None, parameters, response, trajectories=4, seed=1, evaluator=fake_evaluator
     )
 
     assert sorted(df["output"].unique()) == ["a", "b"]
@@ -97,7 +97,7 @@ def test_transforms_are_respected():
         lambda r: float(r[0]),
         trajectories=4,
         seed=1,
-        _evaluator=spy_evaluator,
+        evaluator=spy_evaluator,
     )
 
     assert min(seen) >= 0.01 and max(seen) <= 100.0  # physical units reach the model
@@ -117,7 +117,7 @@ def test_failed_runs_raise(parameters):
             linear_response,
             trajectories=4,
             seed=1,
-            _evaluator=failing_evaluator,
+            evaluator=failing_evaluator,
         )
 
 
