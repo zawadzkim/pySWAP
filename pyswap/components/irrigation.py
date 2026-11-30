@@ -123,7 +123,8 @@ class FixedIrrigation(
             msg = "SSDI data are not set to be written to a separate file."
             raise ValueError(msg)
 
-        with open(_Path(path) / self.ssdi_file, "w", encoding="ascii") as f:
+        fname = self.ssdi_file or "swap.ssdi"
+        with open(_Path(path) / fname, "w", encoding="ascii") as f:
             f.write(self.ssdi)
 
     def write_irg(self, path: _Path):

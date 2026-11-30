@@ -82,13 +82,13 @@ class Param:
         """Physical value -> sampling/optimization space."""
         if self.transform == "log10":
             return math.log10(value)
-        return value
+        return float(value)
 
     def to_physical(self, value: float) -> float:
         """Sampling/optimization space -> physical value."""
         if self.transform == "log10":
-            return 10.0**value
-        return value
+            return float(10.0**value)
+        return float(value)
 
     @property
     def sample_bounds(self) -> tuple[float, float]:
@@ -118,7 +118,8 @@ def _set_by_path(obj, segments: list[str], value: float):
             msg = f"column '{column}' not found in table {list(obj.columns)}"
             raise KeyError(msg)
         table = obj.copy()
-        table.iloc[row, table.columns.get_loc(column)] = value
+        col = int(table.columns.get_indexer([column])[0])
+        table.iloc[row, col] = value
         return table
 
     if not hasattr(obj, head):

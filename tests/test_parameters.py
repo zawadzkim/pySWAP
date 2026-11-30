@@ -33,8 +33,12 @@ def model():
         "NCOMP": [10, 38],
     })
     ml.soilprofile = psp.components.soilwater.SoilProfile(
-        swsophy=0, soilprofile=soilprofile_table, swhyst=0, tau=0.2,
-        soilhydrfunc=soilhydrfunc, swmacro=0,
+        swsophy=0,
+        soilprofile=soilprofile_table,
+        swhyst=0,
+        tau=0.2,
+        soilhydrfunc=soilhydrfunc,
+        swmacro=0,
     )
     return ml
 
@@ -114,7 +118,9 @@ def test_apply_compound_parameter(model):
     """One factor drives several locations via `also` (e.g. tied FIT/EXM halves)."""
     ps = ParameterSet([
         Param(
-            "k_top", "soilprofile.soilhydrfunc.KSATFIT[0]", bounds=(0.5, 50),
+            "k_top",
+            "soilprofile.soilhydrfunc.KSATFIT[0]",
+            bounds=(0.5, 50),
             also=("soilprofile.soilhydrfunc.KSATEXM[0]",),
         )
     ])

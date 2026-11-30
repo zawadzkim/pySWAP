@@ -132,11 +132,20 @@ def run_morris(
 
     problem = _problem(parameters)
     sample = morris_sample.sample(
-        problem, N=trajectories, num_levels=levels, seed=seed,
+        problem,
+        N=trajectories,
+        num_levels=levels,
+        seed=seed,
         optimal_trajectories=optimal_trajectories,
     )
-    ys = _responses(model, parameters, sample, response, silence_warnings,
-                    evaluator if evaluator is not None else _evaluator)
+    ys = _responses(
+        model,
+        parameters,
+        sample,
+        response,
+        silence_warnings,
+        evaluator if evaluator is not None else _evaluator,
+    )
 
     frames = []
     for output, y in ys.items():
@@ -188,8 +197,14 @@ def run_sobol(
 
     problem = _problem(parameters)
     sample = sobol_sample.sample(problem, N=n, calc_second_order=False, seed=seed)
-    ys = _responses(model, parameters, sample, response, silence_warnings,
-                    evaluator if evaluator is not None else _evaluator)
+    ys = _responses(
+        model,
+        parameters,
+        sample,
+        response,
+        silence_warnings,
+        evaluator if evaluator is not None else _evaluator,
+    )
 
     frames = []
     for output, y in ys.items():

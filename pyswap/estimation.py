@@ -135,8 +135,7 @@ def fit(
 
     def to_physical(x: np.ndarray) -> list[float]:
         return [
-            p.to_physical(float(v))
-            for p, v in zip(parameters.params, x, strict=True)
+            p.to_physical(float(v)) for p, v in zip(parameters.params, x, strict=True)
         ]
 
     def run_at(x: np.ndarray) -> Result:
@@ -156,8 +155,7 @@ def fit(
             start = (lo + hi) / 2.0
         else:
             start = np.array([
-                p.to_sample_space(v)
-                for p, v in zip(parameters.params, x0, strict=True)
+                p.to_sample_space(v) for p, v in zip(parameters.params, x0, strict=True)
             ])
         raw = optimize.least_squares(
             residuals, start, bounds=(lo, hi), diff_step=diff_step, **kwargs

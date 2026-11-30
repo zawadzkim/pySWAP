@@ -35,11 +35,22 @@ def linear_response(result):
 
 def test_morris_ranks_parameters(parameters):
     df = run_morris(
-        None, parameters, linear_response,
-        trajectories=8, seed=1, _evaluator=fake_evaluator,
+        None,
+        parameters,
+        linear_response,
+        trajectories=8,
+        seed=1,
+        _evaluator=fake_evaluator,
     )
 
-    assert set(df.columns) == {"output", "name", "mu_star", "mu_star_conf", "mu", "sigma"}
+    assert set(df.columns) == {
+        "output",
+        "name",
+        "mu_star",
+        "mu_star_conf",
+        "mu",
+        "sigma",
+    }
     assert list(df["name"]) == ["weak", "strong"]
     mu = df.set_index("name")["mu_star"]
     assert mu["strong"] > 5 * mu["weak"]
@@ -80,8 +91,14 @@ def test_transforms_are_respected():
         seen.extend(np.atleast_2d(samples)[:, 0].tolist())
         return list(np.atleast_2d(samples))
 
-    run_morris(None, ps, lambda r: float(r[0]), trajectories=4, seed=1,
-               _evaluator=spy_evaluator)
+    run_morris(
+        None,
+        ps,
+        lambda r: float(r[0]),
+        trajectories=4,
+        seed=1,
+        _evaluator=spy_evaluator,
+    )
 
     assert min(seen) >= 0.01 and max(seen) <= 100.0  # physical units reach the model
     assert min(seen) < 0.5  # log sampling actually visits the low decades
@@ -94,8 +111,14 @@ def test_failed_runs_raise(parameters):
         return results
 
     with pytest.raises(RuntimeError, match="runs failed"):
-        run_morris(None, parameters, linear_response, trajectories=4, seed=1,
-                   _evaluator=failing_evaluator)
+        run_morris(
+            None,
+            parameters,
+            linear_response,
+            trajectories=4,
+            seed=1,
+            _evaluator=failing_evaluator,
+        )
 
 
 def test_public_evaluator_and_optimal_trajectories(parameters):
@@ -108,8 +131,12 @@ def test_public_evaluator_and_optimal_trajectories(parameters):
         return rows
 
     out = run_morris(
-        None, parameters, linear_response,
-        trajectories=8, optimal_trajectories=4, seed=1,
+        None,
+        parameters,
+        linear_response,
+        trajectories=8,
+        optimal_trajectories=4,
+        seed=1,
         evaluator=counting_evaluator,
     )
     # 4 kept trajectories x (2 params + 1) points

@@ -61,8 +61,11 @@ def synthetic_observations() -> Observations:
 
 def test_least_squares_recovers_truth(model, parameters):
     fr = fit(
-        model, parameters, synthetic_observations(),
-        method="least_squares", _runner=fake_runner,
+        model,
+        parameters,
+        synthetic_observations(),
+        method="least_squares",
+        _runner=fake_runner,
     )
 
     assert fr.success
@@ -77,9 +80,14 @@ def test_least_squares_recovers_truth(model, parameters):
 
 def test_differential_evolution_recovers_truth(model, parameters):
     fr = fit(
-        model, parameters, synthetic_observations(),
-        method="differential_evolution", _runner=fake_runner,
-        seed=1, maxiter=60, tol=1e-8,
+        model,
+        parameters,
+        synthetic_observations(),
+        method="differential_evolution",
+        _runner=fake_runner,
+        seed=1,
+        maxiter=60,
+        tol=1e-8,
     )
 
     assert fr.values[0] == pytest.approx(TRUTH["rsoil"], rel=1e-2)
@@ -92,11 +100,21 @@ def test_failed_run_raises(model, parameters):
         return None
 
     with pytest.raises(RuntimeError, match="run failed"):
-        fit(model, parameters, synthetic_observations(),
-            method="least_squares", _runner=failing_runner)
+        fit(
+            model,
+            parameters,
+            synthetic_observations(),
+            method="least_squares",
+            _runner=failing_runner,
+        )
 
 
 def test_unknown_method_raises(model, parameters):
     with pytest.raises(ValueError, match="unknown method"):
-        fit(model, parameters, synthetic_observations(),
-            method="nonsense", _runner=fake_runner)
+        fit(
+            model,
+            parameters,
+            synthetic_observations(),
+            method="nonsense",
+            _runner=fake_runner,
+        )
