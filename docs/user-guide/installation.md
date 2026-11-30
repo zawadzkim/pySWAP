@@ -166,8 +166,10 @@ Some features rely on packages that are not needed to build and run a model, and
 |-------|---------|---------|
 | `knmi` | `pip install "pyswap[knmi]"` | `metfile_from_knmi`: weather data from the Dutch KNMI service |
 | `gis` | `pip install "pyswap[gis]"` | `Location.to_crs`, `Location.point` and coordinate systems other than EPSG:4326 (pyproj, shapely). Plain latitude, longitude and altitude need no extra. |
+| `sa` | `pip install "pyswap[sa]"` | [Sensitivity analysis](sensitivity-analysis.md): `run_morris`, `run_sobol` (SALib) |
+| `pe` | `pip install "pyswap[pe]"` | [Parameter estimation](parameter-estimation.md): `fit` (scipy) |
 
-Calling a feature without its extra raises an `ImportError` that names the extra to install. The pixi environments of the repository (`test`, `dev`, `docs`, `full`) include all extras.
+Calling a feature without its extra raises an `ImportError` that names the extra to install. The pixi environments of the repository (`test`, `dev`, `docs`, `test-legacy`, `full`) include all extras.
 
 ### Run a test case
 

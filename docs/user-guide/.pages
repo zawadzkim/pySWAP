@@ -6,6 +6,9 @@ nav:
     - data-structures.md
     - wofost-crop-parameters.md
     - run-parallel.md
+    - parameters-and-observations.md
+    - sensitivity-analysis.md
+    - parameter-estimation.md
     - to-classic-swap.md
     - hdf5.md
     - docker.md

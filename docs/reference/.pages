@@ -2,6 +2,7 @@ nav:
     - model-components.md
     - pyswap-model.md
     - integrations.md
+    - model-analysis.md
     - visualization.md
     - pixi-migration.md
     - developer.md
