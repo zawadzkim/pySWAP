@@ -1,6 +1,6 @@
 # CLI Reference
 
-pySWAP comes with a powerful command-line interface (CLI) that helps you scaffold projects, manage SWAP executables, and streamline your workflow.
+pySWAP installs a `pyswap` command that manages the SWAP executable: it downloads, installs, checks and removes it, much as FloPy's `get-modflow` does for MODFLOW. You do not need it to use pySWAP, because a model downloads SWAP the first time it runs. It is useful when SWAP has to be in place before the first run, for example when building a container image or on an HPC cluster whose compute nodes have no internet access. Each command calls a function in `pyswap.utils.executables` (`get_swap`, `upload_swap`, `check_swap`, `remove_swap`, `show_info`), so the same steps can also be run from Python.
 
 ## Installation
 
@@ -10,82 +10,9 @@ The CLI is automatically available after installing pySWAP:
 pip install pyswap
 ```
 
-## Commands Overview
+## Commands
 
-### `pyswap init` - Project Scaffolding
-
-Creates a well-structured project directory with modern dependency management.
-
-```bash
-pyswap init [OPTIONS]
-```
-
-**Options:**
-- `--script/--no-script`: Include a Python script template (default: False)
-- `--notebook/--no-notebook`: Include a Jupyter notebook template (default: True)
-- `--pixi/--no-p ixi`: Include Pixi configuration for dependency management (default: True)
-
-**Interactive Prompts:**
-- Project name
-- SWAP version used
-- Author first/last name
-- Your institution
-- Your email address
-- Any comments (optional)
-- Folder name (defaults to project name)
-
-**Generated Structure:**
-
-With `--pixi` (default):
-```text
-your-project/
-├── .git/                   # Git repository
-├── .gitignore              # Git ignore rules
-├── pixi.toml               # Pixi dependency management
-├── README.md               # Project documentation with setup instructions  
-├── __init__.py
-├── data/                   # Data storage
-├── models/                 # Your SWAP models
-│   ├── __init__.py
-│   └── main.ipynb         # Main notebook to get started
-└── scripts/               # Helper scripts
-    └── __init__.py
-```
-
-With `--no-pixi`:
-```text
-your-project/
-├── .git/                   # Git repository
-├── .gitignore              # Git ignore rules
-├── README                  # Basic project documentation
-├── __init__.py
-├── data/                   # Data storage
-├── models/                 # Your SWAP models
-│   ├── __init__.py
-│   └── main.ipynb         # Main notebook to get started
-└── scripts/               # Helper scripts
-    └── __init__.py
-```
-
-**Examples:**
-
-```bash
-# Create project with default settings (notebook + pixi)
-pyswap init
-
-# Create project with script instead of notebook
-pyswap init --script --no-notebook
-
-# Create project without pixi dependency management
-pyswap init --no-pixi
-
-# Create project with both script and notebook
-pyswap init --script --notebook
-```
-
-### SWAP Executable Management
-
-#### `pyswap get-swap` - Download SWAP Executable
+### `pyswap get-swap` - Download SWAP Executable
 
 Downloads and installs the SWAP executable for your platform.
 
@@ -114,7 +41,7 @@ pyswap get-swap --force
 pyswap get-swap --quiet
 ```
 
-#### `pyswap upload-swap` - Install Local SWAP Executable
+### `pyswap upload-swap` - Install Local SWAP Executable
 
 Install a SWAP executable from a local file.
 
@@ -140,7 +67,7 @@ pyswap upload-swap ./my-swap-executable 4.2.1
 pyswap upload-swap ./swap-custom 4.2.1 --force
 ```
 
-#### `pyswap check-swap` - Check SWAP Status
+### `pyswap check-swap` - Check SWAP Status
 
 Verify if SWAP executable is available and working.
 
@@ -161,7 +88,7 @@ pyswap check-swap
 pyswap check-swap --quiet
 ```
 
-#### `pyswap remove-swap` - Remove SWAP Executable
+### `pyswap remove-swap` - Remove SWAP Executable
 
 Remove the installed SWAP executable.
 
@@ -182,7 +109,7 @@ pyswap remove-swap
 pyswap remove-swap --quiet
 ```
 
-#### `pyswap info` - Display System Information
+### `pyswap info` - Display System Information
 
 Show information about pySWAP and SWAP setup.
 
@@ -191,25 +118,6 @@ pyswap info
 ```
 
 ## Workflow Examples
-
-### Setting up a New Project
-
-```bash
-# 1. Create project with modern dependency management
-pyswap init
-
-# 2. Enter the project directory
-cd your-project-name
-
-# 3. Install dependencies with pixi
-pixi install
-
-# 4. Check if SWAP is working
-pixi run testcase
-
-# 5. Start working in Jupyter
-pixi run jupyter
-```
 
 ### Managing Multiple SWAP Versions
 
@@ -230,23 +138,6 @@ pyswap get-swap --version 4.2.0 --force
 pyswap remove-swap
 ```
 
-## Integration with Development Tools
-
-### Git Integration
-
-All projects created with `pyswap init` automatically include:
-- Git repository initialization
-- Comprehensive `.gitignore` file
-- Pixi-specific ignore patterns (when using `--pixi`)
-
-### Pixi Integration
-
-When using `--pixi` (default), projects include:
-- `pixi.toml` with sensible defaults
-- Pre-configured tasks (jupyter, test, testcase)
-- Cross-platform dependency management
-- Reproducible environments
-
 ## Troubleshooting
 
 ### Common Issues
@@ -257,16 +148,6 @@ pyswap check-swap
 pyswap get-swap
 ```
 
-**Project creation fails:**
-- Ensure you have write permissions in the target directory
-- Check that the project name doesn't contain invalid characters
-- Verify Git is installed for repository initialization
-
-**Pixi not working:**
-- Install Pixi: `curl -fsSL https://pixi.sh/install.sh | bash`
-- Restart your shell after installation
-- Use `--no-pixi` if you prefer traditional dependency management
-
 ### Getting Help
 
 ```bash
@@ -274,7 +155,6 @@ pyswap get-swap
 pyswap --help
 
 # Show help for specific command
-pyswap init --help
 pyswap get-swap --help
 
 # Show version information

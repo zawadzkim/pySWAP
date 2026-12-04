@@ -170,7 +170,6 @@ exclude = ["tests*", "docs*", "site*", "paper*", "node_modules*"]
 pyswap = [
     "py.typed",
     "core/validation.yaml",
-    "core/cli/templates/*",
     "libs/**/*",
     "testcase/data/**/*"
 ]
@@ -230,7 +229,6 @@ combine-as-imports = true
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]
-"pyswap/core/cli/templates/test_swap.py" = ["S101"]  # copied into user projects as a pytest test
 
 [tool.ruff.format]
 quote-style = "double"
