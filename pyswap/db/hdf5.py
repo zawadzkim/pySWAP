@@ -12,6 +12,9 @@ HDF5 database is meant to store pySWAP models and results in a structured way.
 The class allows users to save and load multiple models and results to a single
 .h5 file.
 
+The HDF5 store is optional. It needs the `db` extra, which installs h5py:
+`pip install "pyswap[db]"`.
+
 Classes:
     HDF5: Class for interacting with HDF5 files.
 """
@@ -20,15 +23,29 @@ import logging
 import pickle
 from typing import TYPE_CHECKING, Literal, Union
 
-import h5py
 import numpy as np
 from pydantic import BaseModel, Field, computed_field
 
 if TYPE_CHECKING:
+    import h5py
+
     from pyswap.model.model import Model
     from pyswap.model.result import Result
 
 logger = logging.getLogger(__name__)
+
+
+def _h5py():
+    """Import h5py, or say which extra installs it."""
+    try:
+        import h5py
+    except ImportError as e:
+        msg = (
+            "The HDF5 store needs the optional h5py dependency. "
+            'Install it with: pip install "pyswap[db]"'
+        )
+        raise ImportError(msg) from e
+    return h5py
 
 
 class HDF5(BaseModel):
@@ -40,6 +57,8 @@ class HDF5(BaseModel):
     to them which are stored as atrributes in the HDF5 file. Users can view the
     models in an HDF5 file viewer.
 
+    Needs the optional `db` extra (h5py): `pip install "pyswap[db]"`.
+
     Attributes:
         filename (str): Path to the HDF5 file.
         models (dict): Dictionary containing the loaded models.
@@ -48,17 +67,20 @@ class HDF5(BaseModel):
     filename: str
     models: dict | None = Field(default_factory=dict)
 
+    def model_post_init(self, __context) -> None:
+        _h5py()  # fail on creation, not on first use, when the db extra is missing
+
     @computed_field(return_type=dict)
     def list_projects(self):
         """List all the projects in the HDF5 file."""
-        with h5py.File(self.filename, "r") as f:
+        with _h5py().File(self.filename, "r") as f:
             projects = list(f.keys())
         return projects
 
     @computed_field(return_type=dict)
     def list_models(self):
         """List all the models in the HDF5 file."""
-        with h5py.File(self.filename, "r") as f:
+        with _h5py().File(self.filename, "r") as f:
             # Use the visititems method to traverse the file structure
             models = {project: list(f[project].keys()) for project in f}
         return models
@@ -90,7 +112,7 @@ class HDF5(BaseModel):
         Raises:
             NotImplementedError: If 'json' or 'yaml' modes are selected.
         """
-        with h5py.File(self.filename, "a") as f:
+        with _h5py().File(self.filename, "a") as f:
             # Handle project overwriting
             if overwrite_project:
                 self._overwrite_project(f, model.metadata.project)
@@ -139,7 +161,7 @@ class HDF5(BaseModel):
         """
         loaded_models = {}
 
-        with h5py.File(self.filename, "r") as f:
+        with _h5py().File(self.filename, "r") as f:
             # Validate that the project exists
             if project not in f:
                 msg = f"Project '{project}' does not exist in the HDF5 file."
@@ -185,7 +207,7 @@ class HDF5(BaseModel):
             project (str): The project name.
             model (str): The model name.
         """
-        with h5py.File(self.filename, "a") as f:
+        with _h5py().File(self.filename, "a") as f:
             if model is None:
                 try:
                     del f[project]
@@ -236,7 +258,7 @@ class HDF5(BaseModel):
         group.attrs.update(sanitized_attrs)
 
     def _load_pickled(
-        self, group: h5py.Group, name: str, load_results: bool
+        self, group: "h5py.Group", name: str, load_results: bool
     ) -> tuple["Model", Union["Result", None]]:
         """
         Load a pickled model and optionally its results from an HDF5 group.
