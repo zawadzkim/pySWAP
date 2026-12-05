@@ -107,9 +107,13 @@ results = ps.run_parallel([scale_rain(f) for f in (0.8, 1.0, 1.2)])
 ps.plot.water_content(result.csv_tz.reset_index(), depth_col="DEPTH",
                       date_col="DATE", wcontent_col="WC")
 drainage = [r.csv["QBOTTOM"].sum() for r in results]
+print(", ".join(f"{d:.1f}" for d in drainage))  # [cm], negative = downward
+```
+```text
+-25.6, -37.0, -49.4
 ```
 
-Step 4 draws the water content of every soil compartment over the simulated year (\autoref{fig:water-content}).
+Step 4 draws the water content of every soil compartment over the simulated year (\autoref{fig:water-content}) and prints the yearly flux through the bottom of the profile for 0.8, 1.0 and 1.2 times the observed rain: drainage to the groundwater grows from 25.6 to 49.4 cm.
 
 ![Water content (cm^3^ cm^-3^) over depth and time in the example model, drawn by `ps.plot.water_content` in step 4: the top sand layer wets and dries with the rain, the clay stays wet, and the lower sand stays wet near the groundwater level held at 120 cm. The figure is made by `paper/figures/water_content.py` from the Getting started page of the documentation.\label{fig:water-content}](figures/water_content.png)
 
