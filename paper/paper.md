@@ -109,6 +109,10 @@ ps.plot.water_content(result.csv_tz.reset_index(), depth_col="DEPTH",
 drainage = [r.csv["QBOTTOM"].sum() for r in results]
 ```
 
+Step 4 draws the water content of every soil compartment over the simulated year (\autoref{fig:water-content}).
+
+![Water content (cm^3^ cm^-3^) over depth and time in the example model, drawn by `ps.plot.water_content` in step 4: the top sand layer wets and dries with the rain, the clay stays wet, and the lower sand stays wet near the groundwater level held at 120 cm. The figure is made by `paper/figures/water_content.py` from the Getting started page of the documentation.\label{fig:water-content}](figures/water_content.png)
+
 ## Integrations
 
 ### WOFOST crop parameters database
