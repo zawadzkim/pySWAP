@@ -82,3 +82,23 @@ def test_gis_features_name_the_extra():
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.count('pip install "pyswap[gis]"') == 3
+
+
+def test_pyswap_imports_without_h5py():
+    result = _run_without("h5py", "import pyswap\nfrom pyswap import testcase\n")
+    assert result.returncode == 0, result.stderr
+
+
+def test_hdf5_store_names_the_extra():
+    result = _run_without(
+        "h5py",
+        """
+        from pyswap.db import HDF5
+        try:
+            HDF5(filename="x.h5")
+        except ImportError as e:
+            print(e)
+        """,
+    )
+    assert result.returncode == 0, result.stderr
+    assert 'pip install "pyswap[db]"' in result.stdout

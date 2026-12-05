@@ -1,6 +1,6 @@
 [project]
 name = "pyswap"
-version = "0.3.11"
+version = "0.3.12"
 description = "Python wrapper for SWAP hydrological model."
 authors = [{name = "Mateusz", email = "zawadzkimat@outlook.com"}]
 license = "MIT"
@@ -10,7 +10,6 @@ requires-python = ">=3.11"
 dependencies = [
     "pandas>=2.0,<4",
     "numpy>=1.26,<3", 
-    "h5py>=3.10,<4",
     "pydantic>=2.0,<3",
     "pandera[strategies]>=0.24,<1",
     "matplotlib>=3.8,<4",
@@ -28,6 +27,11 @@ knmi = [
 gis = [
     "shapely>=2.0,<3",
     "pyproj>=3.6,<4",
+]
+# Storing models and results in an HDF5 file (pyswap.db.HDF5):
+# `pip install "pyswap[db]"`
+db = [
+    "h5py>=3.10,<4",
 ]
 test = [
     "pytest>=8.2.2",
@@ -93,11 +97,11 @@ pandera = ">=0.24,<0.31"
 
 [tool.pixi.environments]
 default = { solve-group = "default" }
-test = { features = ["test", "knmi", "gis"], solve-group = "test" }
-dev = { features = ["dev", "knmi", "gis"], solve-group = "default" }
-docs = { features = ["docs", "knmi", "gis"], solve-group = "default" }
-test-legacy = { features = ["dev", "knmi", "gis", "legacy-deps"], solve-group = "legacy" }
-full = { features = ["dev", "docs", "knmi", "gis"], solve-group = "default" }
+test = { features = ["test", "knmi", "gis", "db"], solve-group = "test" }
+dev = { features = ["dev", "knmi", "gis", "db"], solve-group = "default" }
+docs = { features = ["docs", "knmi", "gis", "db"], solve-group = "default" }
+test-legacy = { features = ["dev", "knmi", "gis", "db", "legacy-deps"], solve-group = "legacy" }
+full = { features = ["dev", "docs", "knmi", "gis", "db"], solve-group = "default" }
 
 # =============================================================================
 # Pixi Tasks
@@ -170,7 +174,6 @@ exclude = ["tests*", "docs*", "site*", "paper*", "node_modules*"]
 pyswap = [
     "py.typed",
     "core/validation.yaml",
-    "core/cli/templates/*",
     "libs/**/*",
     "testcase/data/**/*"
 ]
@@ -230,7 +233,6 @@ combine-as-imports = true
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]
-"pyswap/core/cli/templates/test_swap.py" = ["S101"]  # copied into user projects as a pytest test
 
 [tool.ruff.format]
 quote-style = "double"
