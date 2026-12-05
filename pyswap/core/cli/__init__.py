@@ -1,44 +1,16 @@
-"""Command Line Interface for pySWAP.
+"""Command-line interface for pySWAP.
 
-This is a prototype subpackage for potential enhancement of pyswap's
-functionality. CLI tools can be very helpful in automating some tasks, like
-loading databases or classic SWAP models.
-
-!!! note
-
-    At the moment only creating project structure was prototyped. More
-    functionality will be added in the future if users express such need.
-
+The `pyswap` command manages the SWAP executable, much as FloPy's `get-modflow` does for MODFLOW. It is
+useful where SWAP is installed ahead of a run, such as an HPC job or a container image; `Model.run()`
+downloads SWAP on first use without it.
 
 Example:
 
     ```cmd
-    pyswap init --notebook  # creates the project structure with a template .ipynb file.
-    pyswap init --script  # creates the project structure with a .py file.
+    pyswap get-swap      # download and install the SWAP executable
+    pyswap check-swap    # check that SWAP is installed and runs
+    pyswap upload-swap /path/to/swap 4.2.0   # install a local build instead
+    pyswap remove-swap   # remove the installed executable
+    pyswap info          # show pySWAP and SWAP setup information
     ```
-
-After running the script, you will see the following folder created:
-
-```cmd
-test project
-├── README
-├── __init__.py
-├── data
-├── models
-│   ├── __init__.py
-│   └── main.ipynb
-└── scripts
-    └── __init__.py
-```
-
-The `__init__.py files are added to create a module structure. Now when you create a python file in scripts with some helper functions,
-you can import those functions to the main model script or notebook and use it there.`
-
-```python
-from ..scripts.helper_module import helper_function
-
-var = helper_function(**kwargs)
-```
-
-By default, a git repository is also created along with the project structure.
 """
