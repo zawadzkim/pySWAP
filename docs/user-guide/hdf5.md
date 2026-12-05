@@ -1,5 +1,9 @@
 # HDF5 Database
 
+!!! note
+
+    The HDF5 store is optional. It needs the `db` extra, which installs h5py: `pip install "pyswap[db]"`.
+
 Preserving generated models is crucial for this package. Several technologies were considered with primary concerns being:
 
 - Wide-spread use

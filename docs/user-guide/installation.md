@@ -65,6 +65,7 @@ Some features rely on packages that are not needed to build and run a model, and
 |-------|---------|---------|
 | `knmi` | `pip install "pyswap[knmi]"` | `metfile_from_knmi`: weather data from the Dutch KNMI service |
 | `gis` | `pip install "pyswap[gis]"` | `Location.to_crs`, `Location.point` and coordinate systems other than EPSG:4326 (pyproj, shapely). Plain latitude, longitude and altitude need no extra. |
+| `db` | `pip install "pyswap[db]"` | `pyswap.db.HDF5`: storing models and results in one HDF5 file (h5py) |
 
 Calling a feature without its extra raises an `ImportError` that names the extra to install. The pixi environments of the repository (`test`, `dev`, `docs`, `full`) include all extras.
 
