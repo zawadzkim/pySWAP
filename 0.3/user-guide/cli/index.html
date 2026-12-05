@@ -627,10 +627,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#commands_overview" class="md-nav__link">
+  <a href="#commands" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Commands Overview
+        Commands
       
     </span>
   </a>
@@ -642,17 +642,6 @@
     <span class="md-ellipsis">
       
         Workflow Examples
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#integration_with_development_tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Integration with Development Tools
       
     </span>
   </a>
@@ -1748,10 +1737,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#commands_overview" class="md-nav__link">
+  <a href="#commands" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Commands Overview
+        Commands
       
     </span>
   </a>
@@ -1763,17 +1752,6 @@
     <span class="md-ellipsis">
       
         Workflow Examples
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#integration_with_development_tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Integration with Development Tools
       
     </span>
   </a>
@@ -1812,94 +1790,36 @@
 
 
 <h1 id="cli_reference">CLI Reference<a class="headerlink" href="#cli_reference" title="Permanent link">&para;</a></h1>
-<p>pySWAP comes with a powerful command-line interface (CLI) that helps you scaffold projects, manage SWAP executables, and streamline your workflow.</p>
+<p>pySWAP installs a <code>pyswap</code> command that manages the SWAP executable: it downloads, installs, checks and removes it, much as FloPy's <code>get-modflow</code> does for MODFLOW. You do not need it to use pySWAP, because a model downloads SWAP the first time it runs. It is useful when SWAP has to be in place before the first run, for example when building a container image or on an HPC cluster whose compute nodes have no internet access. Each command calls a function in <code>pyswap.utils.executables</code> (<code>get_swap</code>, <code>upload_swap</code>, <code>check_swap</code>, <code>remove_swap</code>, <code>show_info</code>), so the same steps can also be run from Python.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <p>The CLI is automatically available after installing pySWAP:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pyswap
 </span></code></pre></div>
-<h2 id="commands_overview">Commands Overview<a class="headerlink" href="#commands_overview" title="Permanent link">&para;</a></h2>
-<h3 id="pyswap_init_-_project_scaffolding"><code>pyswap init</code> - Project Scaffolding<a class="headerlink" href="#pyswap_init_-_project_scaffolding" title="Permanent link">&para;</a></h3>
-<p>Creates a well-structured project directory with modern dependency management.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pyswap<span class="w"> </span>init<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
-</span></code></pre></div>
-<p><strong>Options:</strong>
-- <code>--script/--no-script</code>: Include a Python script template (default: False)
-- <code>--notebook/--no-notebook</code>: Include a Jupyter notebook template (default: True)
-- <code>--pixi/--no-p ixi</code>: Include Pixi configuration for dependency management (default: True)</p>
-<p><strong>Interactive Prompts:</strong>
-- Project name
-- SWAP version used
-- Author first/last name
-- Your institution
-- Your email address
-- Any comments (optional)
-- Folder name (defaults to project name)</p>
-<p><strong>Generated Structure:</strong></p>
-<p>With <code>--pixi</code> (default):
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>your-project/
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── .git/                   # Git repository
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>├── .gitignore              # Git ignore rules
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>├── pixi.toml               # Pixi dependency management
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>├── README.md               # Project documentation with setup instructions  
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>├── __init__.py
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>├── data/                   # Data storage
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>├── models/                 # Your SWAP models
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>│   ├── __init__.py
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>│   └── main.ipynb         # Main notebook to get started
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>└── scripts/               # Helper scripts
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    └── __init__.py
-</span></code></pre></div></p>
-<p>With <code>--no-pixi</code>:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>your-project/
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>├── .git/                   # Git repository
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>├── .gitignore              # Git ignore rules
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>├── README                  # Basic project documentation
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>├── __init__.py
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>├── data/                   # Data storage
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>├── models/                 # Your SWAP models
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>│   ├── __init__.py
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>│   └── main.ipynb         # Main notebook to get started
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>└── scripts/               # Helper scripts
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    └── __init__.py
-</span></code></pre></div></p>
-<p><strong>Examples:</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Create project with default settings (notebook + pixi)</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>pyswap<span class="w"> </span>init
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Create project with script instead of notebook</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>pyswap<span class="w"> </span>init<span class="w"> </span>--script<span class="w"> </span>--no-notebook
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Create project without pixi dependency management</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>pyswap<span class="w"> </span>init<span class="w"> </span>--no-pixi
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># Create project with both script and notebook</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>pyswap<span class="w"> </span>init<span class="w"> </span>--script<span class="w"> </span>--notebook
-</span></code></pre></div>
-<h3 id="swap_executable_management">SWAP Executable Management<a class="headerlink" href="#swap_executable_management" title="Permanent link">&para;</a></h3>
-<h4 id="pyswap_get-swap_-_download_swap_executable"><code>pyswap get-swap</code> - Download SWAP Executable<a class="headerlink" href="#pyswap_get-swap_-_download_swap_executable" title="Permanent link">&para;</a></h4>
+<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
+<h3 id="pyswap_get-swap_-_download_swap_executable"><code>pyswap get-swap</code> - Download SWAP Executable<a class="headerlink" href="#pyswap_get-swap_-_download_swap_executable" title="Permanent link">&para;</a></h3>
 <p>Downloads and installs the SWAP executable for your platform.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options:</strong>
 - <code>-v, --version TEXT</code>: SWAP version to download (default: "4.2.0")
 - <code>-f, --force</code>: Force re-download even if executable exists
 - <code>--verbose/--quiet</code>: Enable/disable verbose output (default: verbose)</p>
 <p><strong>Examples:</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Download latest SWAP version</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>pyswap<span class="w"> </span>get-swap
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Download specific version</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--version<span class="w"> </span><span class="m">4</span>.1.0
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># Force re-download</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--force
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="c1"># Quiet download</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--quiet
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Download latest SWAP version</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pyswap<span class="w"> </span>get-swap
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Download specific version</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--version<span class="w"> </span><span class="m">4</span>.1.0
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Force re-download</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--force
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Quiet download</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--quiet
 </span></code></pre></div>
-<h4 id="pyswap_upload-swap_-_install_local_swap_executable"><code>pyswap upload-swap</code> - Install Local SWAP Executable<a class="headerlink" href="#pyswap_upload-swap_-_install_local_swap_executable" title="Permanent link">&para;</a></h4>
+<h3 id="pyswap_upload-swap_-_install_local_swap_executable"><code>pyswap upload-swap</code> - Install Local SWAP Executable<a class="headerlink" href="#pyswap_upload-swap_-_install_local_swap_executable" title="Permanent link">&para;</a></h3>
 <p>Install a SWAP executable from a local file.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pyswap<span class="w"> </span>upload-swap<span class="w"> </span>FILE_PATH<span class="w"> </span>VERSION<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pyswap<span class="w"> </span>upload-swap<span class="w"> </span>FILE_PATH<span class="w"> </span>VERSION<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Arguments:</strong>
 - <code>FILE_PATH</code>: Path to the SWAP executable file to install
@@ -1908,111 +1828,74 @@
 - <code>-f, --force</code>: Force replace existing executable
 - <code>--verbose/--quiet</code>: Enable/disable verbose output (default: verbose)</p>
 <p><strong>Examples:</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Install local SWAP executable</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>pyswap<span class="w"> </span>upload-swap<span class="w"> </span>./my-swap-executable<span class="w"> </span><span class="m">4</span>.2.1
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># Force replace existing version</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>pyswap<span class="w"> </span>upload-swap<span class="w"> </span>./swap-custom<span class="w"> </span><span class="m">4</span>.2.1<span class="w"> </span>--force
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Install local SWAP executable</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>pyswap<span class="w"> </span>upload-swap<span class="w"> </span>./my-swap-executable<span class="w"> </span><span class="m">4</span>.2.1
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Force replace existing version</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>pyswap<span class="w"> </span>upload-swap<span class="w"> </span>./swap-custom<span class="w"> </span><span class="m">4</span>.2.1<span class="w"> </span>--force
 </span></code></pre></div>
-<h4 id="pyswap_check-swap_-_check_swap_status"><code>pyswap check-swap</code> - Check SWAP Status<a class="headerlink" href="#pyswap_check-swap_-_check_swap_status" title="Permanent link">&para;</a></h4>
+<h3 id="pyswap_check-swap_-_check_swap_status"><code>pyswap check-swap</code> - Check SWAP Status<a class="headerlink" href="#pyswap_check-swap_-_check_swap_status" title="Permanent link">&para;</a></h3>
 <p>Verify if SWAP executable is available and working.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pyswap<span class="w"> </span>check-swap<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pyswap<span class="w"> </span>check-swap<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options:</strong>
 - <code>--verbose/--quiet</code>: Enable/disable verbose output (default: verbose)</p>
 <p><strong>Examples:</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Check SWAP status</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>pyswap<span class="w"> </span>check-swap
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># Quiet check (exit code only)</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>pyswap<span class="w"> </span>check-swap<span class="w"> </span>--quiet
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Check SWAP status</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>pyswap<span class="w"> </span>check-swap
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Quiet check (exit code only)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>pyswap<span class="w"> </span>check-swap<span class="w"> </span>--quiet
 </span></code></pre></div>
-<h4 id="pyswap_remove-swap_-_remove_swap_executable"><code>pyswap remove-swap</code> - Remove SWAP Executable<a class="headerlink" href="#pyswap_remove-swap_-_remove_swap_executable" title="Permanent link">&para;</a></h4>
+<h3 id="pyswap_remove-swap_-_remove_swap_executable"><code>pyswap remove-swap</code> - Remove SWAP Executable<a class="headerlink" href="#pyswap_remove-swap_-_remove_swap_executable" title="Permanent link">&para;</a></h3>
 <p>Remove the installed SWAP executable.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pyswap<span class="w"> </span>remove-swap<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pyswap<span class="w"> </span>remove-swap<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options:</strong>
 - <code>--verbose/--quiet</code>: Enable/disable verbose output (default: verbose)</p>
 <p><strong>Examples:</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Remove SWAP executable</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>pyswap<span class="w"> </span>remove-swap
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1"># Quiet removal</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>pyswap<span class="w"> </span>remove-swap<span class="w"> </span>--quiet
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Remove SWAP executable</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>pyswap<span class="w"> </span>remove-swap
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># Quiet removal</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>pyswap<span class="w"> </span>remove-swap<span class="w"> </span>--quiet
 </span></code></pre></div>
-<h4 id="pyswap_info_-_display_system_information"><code>pyswap info</code> - Display System Information<a class="headerlink" href="#pyswap_info_-_display_system_information" title="Permanent link">&para;</a></h4>
+<h3 id="pyswap_info_-_display_system_information"><code>pyswap info</code> - Display System Information<a class="headerlink" href="#pyswap_info_-_display_system_information" title="Permanent link">&para;</a></h3>
 <p>Show information about pySWAP and SWAP setup.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pyswap<span class="w"> </span>info
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pyswap<span class="w"> </span>info
 </span></code></pre></div>
 <h2 id="workflow_examples">Workflow Examples<a class="headerlink" href="#workflow_examples" title="Permanent link">&para;</a></h2>
-<h3 id="setting_up_a_new_project">Setting up a New Project<a class="headerlink" href="#setting_up_a_new_project" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># 1. Create project with modern dependency management</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>pyswap<span class="w"> </span>init
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># 2. Enter the project directory</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="nb">cd</span><span class="w"> </span>your-project-name
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># 3. Install dependencies with pixi</span>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>pixi<span class="w"> </span>install
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
-</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="c1"># 4. Check if SWAP is working</span>
-</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>pixi<span class="w"> </span>run<span class="w"> </span>testcase
-</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
-</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="c1"># 5. Start working in Jupyter</span>
-</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>pixi<span class="w"> </span>run<span class="w"> </span>jupyter
-</span></code></pre></div>
 <h3 id="managing_multiple_swap_versions">Managing Multiple SWAP Versions<a class="headerlink" href="#managing_multiple_swap_versions" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Check current SWAP status</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>pyswap<span class="w"> </span>info
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="c1"># Download specific version</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--version<span class="w"> </span><span class="m">4</span>.1.0
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="c1"># Upload custom compiled version</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>pyswap<span class="w"> </span>upload-swap<span class="w"> </span>./my-custom-swap<span class="w"> </span><span class="m">4</span>.2.1-custom
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>
-</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="c1"># Switch back to official version</span>
-</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--version<span class="w"> </span><span class="m">4</span>.2.0<span class="w"> </span>--force
-</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>
-</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="c1"># Remove SWAP when done</span>
-</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>pyswap<span class="w"> </span>remove-swap
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Check current SWAP status</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>pyswap<span class="w"> </span>info
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># Download specific version</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--version<span class="w"> </span><span class="m">4</span>.1.0
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Upload custom compiled version</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>pyswap<span class="w"> </span>upload-swap<span class="w"> </span>./my-custom-swap<span class="w"> </span><span class="m">4</span>.2.1-custom
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="c1"># Switch back to official version</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--version<span class="w"> </span><span class="m">4</span>.2.0<span class="w"> </span>--force
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="c1"># Remove SWAP when done</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>pyswap<span class="w"> </span>remove-swap
 </span></code></pre></div>
-<h2 id="integration_with_development_tools">Integration with Development Tools<a class="headerlink" href="#integration_with_development_tools" title="Permanent link">&para;</a></h2>
-<h3 id="git_integration">Git Integration<a class="headerlink" href="#git_integration" title="Permanent link">&para;</a></h3>
-<p>All projects created with <code>pyswap init</code> automatically include:
-- Git repository initialization
-- Comprehensive <code>.gitignore</code> file
-- Pixi-specific ignore patterns (when using <code>--pixi</code>)</p>
-<h3 id="pixi_integration">Pixi Integration<a class="headerlink" href="#pixi_integration" title="Permanent link">&para;</a></h3>
-<p>When using <code>--pixi</code> (default), projects include:
-- <code>pixi.toml</code> with sensible defaults
-- Pre-configured tasks (jupyter, test, testcase)
-- Cross-platform dependency management
-- Reproducible environments</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <h3 id="common_issues">Common Issues<a class="headerlink" href="#common_issues" title="Permanent link">&para;</a></h3>
 <p><strong>SWAP executable not found:</strong>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>pyswap<span class="w"> </span>check-swap
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>pyswap<span class="w"> </span>get-swap
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pyswap<span class="w"> </span>check-swap
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>pyswap<span class="w"> </span>get-swap
 </span></code></pre></div></p>
-<p><strong>Project creation fails:</strong>
-- Ensure you have write permissions in the target directory
-- Check that the project name doesn't contain invalid characters
-- Verify Git is installed for repository initialization</p>
-<p><strong>Pixi not working:</strong>
-- Install Pixi: <code>curl -fsSL https://pixi.sh/install.sh | bash</code>
-- Restart your shell after installation
-- Use <code>--no-pixi</code> if you prefer traditional dependency management</p>
 <h3 id="getting_help">Getting Help<a class="headerlink" href="#getting_help" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Show general help</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>pyswap<span class="w"> </span>--help
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="c1"># Show help for specific command</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>pyswap<span class="w"> </span>init<span class="w"> </span>--help
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--help
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="c1"># Show version information</span>
-</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>pyswap<span class="w"> </span>info
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Show general help</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>pyswap<span class="w"> </span>--help
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1"># Show help for specific command</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>pyswap<span class="w"> </span>get-swap<span class="w"> </span>--help
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1"># Show version information</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>pyswap<span class="w"> </span>info
 </span></code></pre></div>
 
 
