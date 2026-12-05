@@ -48,7 +48,7 @@ Like many Fortran programs, SWAP requires a set of plain-text ASCII files with c
 
 The only published tools for SWAP input/output handling are currently written in R (e.g., rSWAP [@moritzshore_rswap_2023] and SWAPTools, distributed with SWAP 4.2.0). Prior to pySWAP, no structured, tested, and peer-reviewed Python library for SWAP model interaction existed. Given that Python has become the dominant language for scientific data analysis and hydrological modelling workflows, this gap limits the accessibility of SWAP and therefore the potential for community-driven model development.
 
-The precedent for wrapping Fortran-based hydrological models in Python is well established — most notably by FloPy [@bakker_flopy_2016; @hughes_flopy_2024], which demonstrated that an object-oriented Python interface to MODFLOW significantly lowers barriers to automation, reproducibility, and community adoption. Closer to SWAP, pHYDRUS runs the one-dimensional variably saturated flow model HYDRUS-1D from Python [@collenteur_phydrus_2020].
+The precedent for wrapping Fortran-based hydrological models in Python is well established — most notably by FloPy [@bakker_flopy_2016; @hughes_flopy_2024], which demonstrated that an object-oriented Python interface to MODFLOW significantly lowers barriers to automation, reproducibility, and community adoption. A fully three-dimensional Richards' equation solver for variably saturated flow is being developed for MODFLOW 6 and has been evaluated on benchmark problems [@vazquez-gasty2026implementation], and fully coupled surface-subsurface alternatives that solve Richards' equation in three dimensions also exist, such as CATHY [@paniconi1993detailed; @camporese2010surfacesubsurface], which can be run from Python with pyCATHY [@mary2025pycathy]. Such models remain computationally demanding over large areas and long periods, however, so one-dimensional unsaturated zone models such as SWAP, used alone or coupled to MODFLOW to compute groundwater recharge, remain relevant. Closer to SWAP, pHYDRUS runs the one-dimensional variably saturated flow model HYDRUS-1D from Python [@collenteur_phydrus_2020].
 
 Beyond file handling, a native Python interface unlocks the full scientific ecosystem — from statistical analysis and machine learning to visualisation and model coupling — enabling modellers to integrate SWAP directly into their broader research workflows without manual data exchange [@hughesMODFLOWApplicationProgramming2022].
 
@@ -61,7 +61,7 @@ Users primarily interact with the `components` and `model` modules. Each compone
 
 ## Modelling workflow
 
-pySWAP does not need a setup step before a script or notebook can use it: the SWAP executable is downloaded automatically the first time a model is run. The optional `pyswap init` command scaffolds a project directory with a default Jupyter notebook and a pixi.toml file for dependency management. The documentation ([zawadzkim.github.io/pySWAP](https://zawadzkim.github.io/pySWAP/)) covers installation, and its tutorial notebooks can be run in GitHub Codespaces from the repository. The following example, condensed from the Getting started page of the documentation (which has the complete code and plots), builds a model from scratch in the four steps of a modelling study:
+pySWAP does not need a setup step before a script or notebook can use it: the SWAP executable is downloaded automatically the first time a model is run. The documentation ([zawadzkim.github.io/pySWAP](https://zawadzkim.github.io/pySWAP/)) covers installation, and its tutorial notebooks can be run in GitHub Codespaces from the repository. The following example, condensed from the Getting started page of the documentation (which has the complete code and plots), builds a model from scratch in the four steps of a modelling study:
 
 ```Python
 import pandas as pd
@@ -107,7 +107,15 @@ results = ps.run_parallel([scale_rain(f) for f in (0.8, 1.0, 1.2)])
 ps.plot.water_content(result.csv_tz.reset_index(), depth_col="DEPTH",
                       date_col="DATE", wcontent_col="WC")
 drainage = [r.csv["QBOTTOM"].sum() for r in results]
+print(", ".join(f"{d:.1f}" for d in drainage))  # [cm], negative = downward
 ```
+```text
+-25.6, -37.0, -49.4
+```
+
+Step 4 draws the water content of every soil compartment over the simulated year (\autoref{fig:water-content}) and prints the yearly flux through the bottom of the profile for 0.8, 1.0 and 1.2 times the observed rain: drainage to the groundwater grows from 25.6 to 49.4 cm.
+
+![Water content (cm^3^ cm^-3^) over depth and time in the example model, drawn by `ps.plot.water_content` in step 4: the top sand layer wets and dries with the rain, the clay stays wet, and the lower sand stays wet near the groundwater level held at 120 cm. The figure is made by `paper/figures/water_content.py` from the Getting started page of the documentation.\label{fig:water-content}](figures/water_content.png)
 
 ## Integrations
 
