@@ -33,7 +33,10 @@ from pyswap.components.tables import (
     SECWATLVL,
 )
 from pyswap.core.basemodel import PySWAPBaseModel as _PySWAPBaseModel
-from pyswap.core.defaults import FNAME_IN as _FNAME_IN
+from pyswap.core.defaults import (
+    FNAME_IN as _FNAME_IN,
+    VALIDATIONRULES as _VALIDATIONRULES,
+)
 from pyswap.core.fields import (
     File as _File,
     FloatList as _FloatList,
@@ -142,7 +145,7 @@ class Flux(_PySWAPBaseModel, _SerializableMixin, _YAMLValidatorMixin):
     datowltb5: _Table | None = None
 
 
-class DraFile(_PySWAPBaseModel, _FileMixin, _SerializableMixin):
+class DraFile(_PySWAPBaseModel, _FileMixin, _SerializableMixin, _YAMLValidatorMixin):
     """Content of the drainage file (.dra).
 
     Attributes general:
@@ -281,6 +284,32 @@ class DraFile(_PySWAPBaseModel, _FileMixin, _SerializableMixin):
     @property
     def dra(self):
         return self.model_string()
+
+
+def _validate_flux_levels(flux: Flux) -> None:
+    """Apply the ``swallo`` rule of ``validation.yaml`` to each drainage level.
+
+    The Flux parameters carry the level number as a suffix (``swallo1``,
+    ``l1`` ... ``swallo5``, ``l5``), while the rule is written once for the
+    unsuffixed names, so the generic YAML validation cannot see it.
+    """
+    rules = _VALIDATIONRULES.get("Flux", {})
+    for level in range(1, 6):
+        switch_value = getattr(flux, f"swallo{level}", None)
+        if switch_value is None:
+            continue
+        required = rules.get("swallo", {}).get(switch_value, [])
+        missing = [
+            f"{param}{level}"
+            for param in required
+            if getattr(flux, f"{param}{level}", None) is None
+        ]
+        if missing:
+            msg = (
+                f"The following parameters are required for "
+                f"swallo{level}={switch_value}: {', '.join(missing)}"
+            )
+            raise ValueError(msg)
 
 
 class Drainage(_PySWAPBaseModel, _SerializableMixin, _YAMLValidatorMixin):

@@ -41,7 +41,7 @@ from pydantic import Field, PrivateAttr, model_validator
 
 from pyswap.components.boundary import BottomBoundary
 from pyswap.components.crop import Crop
-from pyswap.components.drainage import Drainage
+from pyswap.components.drainage import Drainage, Flux, _validate_flux_levels
 from pyswap.components.irrigation import FixedIrrigation
 from pyswap.components.metadata import Metadata
 from pyswap.components.meteorology import Meteorology
@@ -613,6 +613,17 @@ class Model(PySWAPBaseModel, FileMixin, SerializableMixin):
             if hasattr(item, "validate_with_yaml"):
                 item._validation = True
                 item.validate_with_yaml()
+
+            # Nested file components such as Drainage.drafile are validated too.
+            drafile = getattr(item, "drafile", None)
+            if drafile is not None and hasattr(drafile, "validate_with_yaml"):
+                drafile._validation = True
+                drafile.validate_with_yaml()
+                fluxes = getattr(drafile, "fluxes", None)
+                if isinstance(fluxes, Flux):
+                    fluxes._validation = True
+                    fluxes.validate_with_yaml()
+                    _validate_flux_levels(fluxes)
 
         return self
 
